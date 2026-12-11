@@ -1,0 +1,377 @@
+/* ============================================================
+   INOVINDO ACADEMY — Soft Green & Blue Theme
+   Shared design tokens + reusable components.
+   Link this in every page: <link rel="stylesheet" href="{{ asset('css/inovindo-theme.css') }}">
+   ============================================================ */
+
+:root {
+    --iv-green: #34c38f;
+    --iv-green-dark: #1f9d74;
+    --iv-green-soft: #e6f8f1;
+    --iv-blue: #4fa8e0;
+    --iv-blue-dark: #2f83bd;
+    --iv-blue-soft: #e8f3fb;
+    --iv-bg: #f3faf8;
+    --iv-text: #274a45;
+    --iv-text-muted: #7c9a94;
+    --iv-white: #ffffff;
+    --iv-border: #e1f0ea;
+    --iv-danger: #ef6b6b;
+    --iv-warning: #f5b942;
+    --iv-radius: 16px;
+    --iv-shadow: 0 8px 30px rgba(52, 195, 143, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body.iv-body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--iv-bg);
+    color: var(--iv-text);
+}
+
+/* ---------- Layout shell ---------- */
+.iv-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.iv-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 264px;
+    height: 100vh;
+    background: linear-gradient(180deg, var(--iv-white) 0%, var(--iv-green-soft) 100%);
+    border-right: 1px solid var(--iv-border);
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.iv-sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 20px;
+    border-bottom: 1px solid var(--iv-border);
+}
+
+.iv-sidebar-logo img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.iv-sidebar-logo h2 {
+    font-size: 16px;
+    margin: 0;
+    color: var(--iv-green-dark);
+}
+
+.iv-sidebar-logo span {
+    font-size: 11px;
+    color: var(--iv-text-muted);
+}
+
+.iv-menu-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--iv-text-muted);
+    padding: 18px 22px 6px;
+}
+
+.iv-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 22px;
+    color: var(--iv-text);
+    text-decoration: none;
+    font-size: 14.5px;
+    border-left: 3px solid transparent;
+    transition: background .15s, border-color .15s;
+}
+
+.iv-menu-item:hover {
+    background: rgba(52, 195, 143, 0.10);
+}
+
+.iv-menu-item.active {
+    background: linear-gradient(135deg, #A7C2CC 0%, #B7C497 50%, #5B663F 100%);
+    border-left-color: #5B663F;
+    color: #ffffff;
+    font-weight: 700;
+    text-shadow: 0 1px 2px rgba(20, 30, 20, 0.45);
+}
+
+.iv-menu-item .iv-icon {
+    font-size: 17px;
+    width: 20px;
+    text-align: center;
+}
+
+.iv-menu-item .iv-soon {
+    margin-left: auto;
+    font-size: 10px;
+    background: var(--iv-blue-soft);
+    color: var(--iv-blue-dark);
+    padding: 2px 8px;
+    border-radius: 20px;
+}
+
+.iv-content {
+    margin-left: 264px;
+    width: 100%;
+}
+
+.iv-topbar {
+    height: 72px;
+    background: var(--iv-white);
+    border-bottom: 1px solid var(--iv-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.iv-topbar h1 {
+    font-size: 18px;
+    margin: 0;
+    color: var(--iv-text);
+}
+
+.iv-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.iv-user img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--iv-blue-soft);
+}
+
+.iv-main {
+    padding: 32px;
+}
+
+/* ---------- Components ---------- */
+.iv-card {
+    background: var(--iv-white);
+    border-radius: var(--iv-radius);
+    box-shadow: var(--iv-shadow);
+    padding: 24px;
+    border: 1px solid var(--iv-border);
+}
+
+.iv-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.iv-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.iv-stat .iv-stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--iv-white);
+    background: linear-gradient(135deg, var(--iv-green), var(--iv-blue));
+}
+
+.iv-stat h3 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.iv-stat p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--iv-text-muted);
+}
+
+.iv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    background: linear-gradient(135deg, var(--iv-green), var(--iv-blue));
+    color: var(--iv-white);
+}
+
+.iv-btn.iv-btn-outline {
+    background: var(--iv-white);
+    color: var(--iv-green-dark);
+    border: 1.5px solid var(--iv-green);
+}
+
+.iv-btn.iv-btn-danger {
+    background: var(--iv-danger);
+}
+
+.iv-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.iv-table th {
+    text-align: left;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    color: var(--iv-text-muted);
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--iv-border);
+}
+
+.iv-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--iv-border);
+    font-size: 14px;
+}
+
+.iv-table tr:hover td {
+    background: var(--iv-green-soft);
+}
+
+.iv-table tr.iv-me td {
+    background: var(--iv-blue-soft);
+    font-weight: 600;
+}
+
+.iv-badge {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.iv-badge-green {
+    background: var(--iv-green-soft);
+    color: var(--iv-green-dark);
+}
+
+.iv-badge-blue {
+    background: var(--iv-blue-soft);
+    color: var(--iv-blue-dark);
+}
+
+.iv-badge-warn {
+    background: #fff4e0;
+    color: #b8791c;
+}
+
+.iv-badge-danger {
+    background: #fdeaea;
+    color: #c94a4a;
+}
+
+.iv-progress {
+    height: 8px;
+    border-radius: 10px;
+    background: var(--iv-border);
+    overflow: hidden;
+}
+
+.iv-progress>span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--iv-green), var(--iv-blue));
+}
+
+.iv-rank-medal {
+    font-size: 20px;
+}
+
+.iv-alert {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.iv-alert-success {
+    background: var(--iv-green-soft);
+    color: var(--iv-green-dark);
+}
+
+.iv-alert-error {
+    background: #fdeaea;
+    color: #c94a4a;
+}
+
+.iv-form-group {
+    margin-bottom: 18px;
+}
+
+.iv-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--iv-text);
+}
+
+.iv-form-group input,
+.iv-form-group select,
+.iv-form-group textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--iv-border);
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.iv-form-group input:focus,
+.iv-form-group select:focus,
+.iv-form-group textarea:focus {
+    outline: none;
+    border-color: var(--iv-green);
+}
+
+.iv-empty {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--iv-text-muted);
+}
+
+.iv-empty .iv-empty-icon {
+    font-size: 44px;
+    margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+    .iv-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .iv-content {
+        margin-left: 0;
+    }
+}
